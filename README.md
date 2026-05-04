@@ -5,14 +5,9 @@ BBMAF is a mutual aid fund at the University of Maine, founded in 2023, that
 redistributes resources to alleviate economic hardship through community
 care, not charity.
 
-> **This is a student academic project.** It is not the official BBMAF site
-> and is not affiliated with the organization or with UMaine. All content
-> referencing BBMAF and UMaine is used for the purposes of the assignment
-> only.
-
 ---
 
-## Color palette (UMaine institutional)
+## Color palette (UMaine)
 
 | Role | Token | Hex |
 | --- | --- | --- |
@@ -85,33 +80,9 @@ bbmaf/
 
 ---
 
-## Adding photos
+## Photos
 
-The original BBMAF site has many photos hosted on the Wix CDN; due to
-environment constraints, those photos couldn't be embedded into this build.
-Every page that wants a photo has a clearly-marked placeholder with a
-suggested filename. To add real images:
-
-1. Drop your PNG/JPG files into `assets/img/` (create the folder if needed).
-2. Suggested filenames are noted in HTML comments next to each placeholder.
-   Examples:
-   - `assets/img/bbmaf-tabling.jpg` — group photo for the home page hero section
-   - `assets/img/organizers/tamra.jpg` — Tamra Benson (founder)
-   - `assets/img/organizers/mikayla.jpg`, `nicole.jpg`, `clea.jpg`, `catherine.jpg`, `taylor.jpg`, `aurelia.jpg`, `katharine.jpg`
-3. Replace each placeholder `<div class="figure__img">` or
-   `<div class="profile__photo">` with a real `<img>` tag, e.g.:
-   ```html
-   <img src="assets/img/organizers/tamra.jpg"
-        alt="Portrait of Tamra Benson, BBMAF founder"
-        class="profile__photo" />
-   ```
-4. The CSS already styles `<img>` inside `.profile__photo` and `.figure`
-   correctly — no further work needed.
-
-Recommended image specs:
-- **Profile photos**: 4:5 portrait, 600×750 px is plenty
-- **Hero/section figures**: 16:10 or 16:9, 1200px wide
-- Save as JPEG (quality ~80) for photos, PNG only if transparency is needed
+All of the images were downloaded from the original website and repurposed here to make the website not too different from the original source, as it functions the same.
 
 ---
 
