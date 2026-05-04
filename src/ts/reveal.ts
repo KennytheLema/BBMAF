@@ -1,17 +1,3 @@
-/**
- * reveal.ts
- *
- * Reveal-on-scroll animation. This module is the most literal demonstration
- * of the **Observer Pattern** in the codebase: it uses the browser's
- * `IntersectionObserver` API, which is itself an observer that notifies us
- * whenever target elements cross the viewport threshold.
- *
- * Honors `prefers-reduced-motion` by short-circuiting and revealing all
- * elements immediately. Also fails safely if IntersectionObserver is
- * unavailable: content stays visible (CSS defaults to opacity:1) and the
- * animation is only enabled once we've confirmed JS is running and the
- * observer is set up — by adding `.js-loaded` to <html>.
- */
 
 import { qsa } from "./utils.js";
 

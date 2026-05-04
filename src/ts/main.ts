@@ -1,17 +1,5 @@
 /**
  * main.ts
- *
- * Application entry point. Demonstrates Separation of Concerns at the
- * module boundary: this file *only* orchestrates initialization; every
- * unit of feature logic lives in its own module.
- *
- * Page-load protection (rubric):
- *   • We wait for `DOMContentLoaded` before touching the DOM, so listeners
- *     never bind to undefined nodes.
- *   • We guard against double-initialization with an idempotent flag, in
- *     case the script is somehow re-evaluated.
- *   • Each init() runs inside its own try/catch — a failure in one module
- *     never blocks the others.
  */
 
 import { initNavigation } from "./navigation.js";

@@ -2,18 +2,6 @@
  * forms.ts
  *
  * Generic accessible form controller used by the Contact and Request pages.
- *
- * Architectural notes:
- *   • Module Pattern    — single `initForms()` export wraps private helpers.
- *   • Observer Pattern  — `submit` and `blur` listeners observe user actions
- *     and drive validation state.
- *   • Strict Typing     — typed `FieldRule` registry; switch on `kind` is
- *     exhaustively checked.
- *   • Sanitization      — values are read with `.value` then escaped via
- *     `sanitizeText` before being shown back to the user (preview / banner).
- *     We never use innerHTML for user-supplied strings.
- *   • Submit Protection — buttons are disabled during the simulated async
- *     submit, preventing duplicate submissions from rapid clicks.
  */
 
 import {

@@ -3,17 +3,6 @@
  *
  * Interactive donate widget: preset amounts, custom amount input, live total,
  * and a throttled "donate" handoff to the external GiveButter page.
- *
- * Architectural notes:
- *   • Module Pattern   — encapsulates state in a closure; only `initDonate()`
- *     is exported.
- *   • Observer Pattern — `click` and `input` listeners observe the user;
- *     `render()` is a one-way reactive update from state → DOM.
- *   • Strict Typing    — `State` shape is enforced; no `any` anywhere.
- *   • Stack Protection — `handleDonate` is throttled at 1500ms so a fast
- *     double-click can't spawn duplicate window.open calls.
- *   • Sanitization     — custom input is parsed numerically; no string is
- *     ever interpolated into innerHTML. Total is rendered via textContent.
  */
 
 import {

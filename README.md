@@ -5,34 +5,6 @@ BBMAF is a mutual aid fund at the University of Maine, founded in 2023, that
 redistributes resources to alleviate economic hardship through community
 care, not charity.
 
----
-
-## Color palette (UMaine)
-
-| Role | Token | Hex |
-| --- | --- | --- |
-| Primary blue | `$color-maine-blue` | `#003E7E` |
-| Deeper blue (hover, footer) | `$color-maine-blue-deep` | `#002855` |
-| Sky blue accent | `$color-sky` | `#0091D6` |
-| Soft sky | `$color-sky-light` | `#7DBCE0` |
-| Forest green | `$color-pine` | `#004A2F` |
-| Spirit amber | `$color-amber` | `#F5A623` |
-| Off-white background | `$color-bone` | `#f7f8fa` |
-| Body text | `$color-charcoal` | `#1a1f2e` |
-
-All combinations used for text on background pass WCAG 2.1 AA contrast.
-
-## Typography
-
-| Use | Family | Weights |
-| --- | --- | --- |
-| Body / UI | Source Sans 3 | 400, 500, 600, 700 |
-| Display headings, editorial accents | Source Serif 4 | 400, 600, 700 |
-| Eyebrow labels, technical microcopy | JetBrains Mono | 500, 600 |
-
-Loaded from Google Fonts via `<link>` in each page's `<head>`.
-
----
 
 ## Project structure
 
@@ -86,87 +58,63 @@ All of the images were downloaded from the original website and repurposed here 
 
 ---
 
-## How to run locally
+### Live site
 
-The site is fully static — no server-side anything required.
+The redesigned site is hosted on GitHub Pages:
+**https://kennythelema.github.io/BBMAF/**
 
-The site uses `<script type="module">`, which most browsers block when
-loading from `file://`. Use a static server:
+## Repository
 
-```bash
-# Python 3 (built-in)
-python3 -m http.server 8080
+Source code: https://github.com/kennythelema/BBMAF
 
-# OR Node
-npx serve .
+## How to build the site locally
 
-# OR VS Code Live Server extension
-```
-
-Then open `http://localhost:8080`.
-
----
-
-## How to compile from source
-
-The `dist/` folder is committed so the site works without a build step. To
-recompile:
+The site uses HTML, SCSS (compiled to CSS), and TypeScript. The compiled output is committed to `dist/` so the site runs as-is on GitHub Pages, however you can rebuild from source.
 
 ### Prerequisites
 
+- [Node.js](https://nodejs.org) v18 or newer (includes npm)
+
+
+Clone the repo and install the build tools:
+
 ```bash
+git clone https://github.com/kennythelema/BBMAF.git
+cd BBMAF
 npm install
 ```
 
-This installs `typescript` and `sass` as dev dependencies.
+This installs `sass` and `typescript` as listed in `package.json`.
 
-### Compile TypeScript
-
-```bash
-npx tsc --project src/ts/tsconfig.json
-```
-
-`tsconfig.json` has `strict: true` and writes output to `dist/js/`.
-
-### Compile SCSS
+### Compile SCSS → CSS
 
 ```bash
-# expanded for review
-npx sass src/scss/main.scss dist/css/main.css --style=expanded
-
-# OR compressed for production
-npx sass src/scss/main.scss dist/css/main.css --style=compressed
+npx sass src/scss/main.scss dist/css/main.css --style=expanded --no-source-map
 ```
 
-### Watch mode
+This reads `src/scss/main.scss` and writes the compiled stylesheet to `dist/css/main.css`. Every HTML page links to that one file.
+
+
+### Compile TypeScript → JS
 
 ```bash
-npx tsc --project src/ts/tsconfig.json --watch
-npx sass --watch src/scss/main.scss:dist/css/main.css
+npx tsc -p src/ts/tsconfig.json
 ```
 
----
+This reads `src/ts/tsconfig.json` and writes the compiled `.js` files to `dist/js/`. The HTML pages load `dist/js/main.js` as a module, which imports the other compiled modules (`navigation.js`, `donate.js`, `forms.js`, `reveal.js`, `utils.js`).
 
-## Accessibility audit
+To rebuild automatically as you edit:
 
-`docs/accessibility-audit.md` documents a full audit using **axe-core 4.10.2**
-(the same engine that powers WAVE, Lighthouse's accessibility score, and
-Microsoft Accessibility Insights).
+```bash
+npx tsc -p src/ts/tsconfig.json --watch
+```
 
-**Result: 0 violations across all 6 pages.** Screenshots and the raw JSON
-results are in `docs/audit/`.
+### Running the site locally
 
----
+ES modules don't load via the `file://` protocol — you need a local server. The simplest way:
 
-## Asset log (attributions)
+```bash
+python3 -m http.server 8000
+```
 
-| Asset | Source | License |
-| --- | --- | --- |
-| Source Serif 4 | Google Fonts — Adobe Originals | SIL Open Font 1.1 |
-| Source Sans 3 | Google Fonts — Adobe Originals | SIL Open Font 1.1 |
-| JetBrains Mono | Google Fonts — JetBrains | SIL Open Font 1.1 |
-| Color palette | Inspired by umaine.edu institutional identity (Maine Blue + Sky + Pine) | Adapted for academic project |
-| Mission language | Adapted from blackbearmutualaid.org public site | Used for academic project; permission noted |
-| Spade quote (about.html) | Dean Spade, *Mutual Aid* (Verso, 2020) | Brief excerpt — fair use, academic context |
-| Organizer bios | Adapted from blackbearmutualaid.org/aboutus | Used for academic project |
-| News links | Maine Campus, Spire Journal, FOX ABC 7 Maine | External links only — no content reproduced |
+Then open `http://localhost:8000` in your browser.

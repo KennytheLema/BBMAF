@@ -1,14 +1,5 @@
 /**
  * navigation.ts
- *
- * Mobile nav toggle and current-page highlighting.
- *
- * Architectural notes:
- *   • Module Pattern  — exports a single `initNavigation()` entry point.
- *   • Observer Pattern — registers a `click` listener on the toggle button;
- *     the listener observes user behavior and reacts by mutating ARIA state.
- *   • Throttling      — rapid taps on the toggle are coalesced via throttle()
- *     to prevent jittery state thrashing (rubric: stack-call protection).
  */
 
 import { qs, throttle } from "./utils.js";
