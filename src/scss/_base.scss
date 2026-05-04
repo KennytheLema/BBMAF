@@ -1,0 +1,108 @@
+// =============================================================================
+// BASE — reset, typography, root document styling
+// =============================================================================
+
+@use "variables" as *;
+@use "mixins" as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  @include reduced-motion {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: $font-body;
+  font-size: $fs-base;
+  line-height: $lh-normal;
+  color: $color-text;
+  background-color: $color-bg;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+picture,
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: $color-link;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color $dur-base $ease-out;
+
+  &:hover { color: $color-link-hover; }
+  &:focus-visible { @include focus-ring; }
+}
+
+// Display headings — the editorial moment.
+h1, h2, h3, h4 {
+  font-family: $font-display;
+  font-weight: 600;
+  line-height: $lh-tight;
+  color: $color-ink;
+  margin: 0 0 $space-4;
+  letter-spacing: -0.015em;
+}
+
+h1 {
+  @include fluid-type($fs-2xl, $fs-3xl);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+h2 { @include fluid-type($fs-xl, $fs-2xl); font-weight: 600; }
+h3 { font-size: $fs-lg; font-weight: 600; }
+h4 { font-size: $fs-md; font-weight: 600; }
+
+p {
+  margin: 0 0 $space-4;
+  max-width: $max-width-prose;
+}
+
+ul, ol {
+  margin: 0 0 $space-4;
+  padding-left: $space-5;
+  li { margin-bottom: $space-2; }
+}
+
+blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+// Skip-to-content link, only visible on focus
+.skip-link {
+  position: absolute;
+  top: $space-2;
+  left: $space-2;
+  padding: $space-3 $space-4;
+  background: $color-maine-blue;
+  color: $color-snow;
+  text-decoration: none;
+  border-radius: $radius-sm;
+  font-weight: 600;
+  z-index: 999;
+  transform: translateY(-150%);
+  transition: transform $dur-base $ease-out;
+
+  &:focus {
+    transform: translateY(0);
+    outline: 3px solid $color-amber;
+  }
+}
+
+.sr-only { @include sr-only; }

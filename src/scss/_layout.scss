@@ -1,0 +1,277 @@
+// =============================================================================
+// LAYOUT — site-wide structural elements
+// =============================================================================
+
+@use "variables" as *;
+@use "mixins" as *;
+
+// --- Top utility bar (UMaine-style narrow strip) ---
+.utility-bar {
+  background: $color-maine-blue-deep;
+  color: $color-snow;
+  font-size: $fs-xs;
+  padding: $space-2 0;
+
+  &__inner {
+    @include container;
+    display: flex;
+    justify-content: flex-end;
+    gap: $space-5;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  a {
+    color: $color-sky-light;
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover { color: $color-snow; }
+  }
+}
+
+// --- Site Header ---
+.site-header {
+  background: $color-snow;
+  border-bottom: 1px solid $color-border;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: $shadow-sm;
+
+  &__inner {
+    @include container;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: $space-4;
+    padding-block: $space-4;
+  }
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    text-decoration: none;
+    color: $color-ink;
+  }
+
+  &__brand-mark {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    background: $color-maine-blue;
+    color: $color-snow;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: $radius-sm;
+    font-family: $font-display;
+    font-weight: 700;
+    font-size: $fs-lg;
+    letter-spacing: -0.04em;
+  }
+
+  &__brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  &__brand-name {
+    font-family: $font-display;
+    font-size: $fs-md;
+    font-weight: 700;
+    color: $color-ink;
+    letter-spacing: -0.01em;
+
+    @include tablet-up { font-size: $fs-lg; }
+  }
+
+  &__brand-tag {
+    font-size: $fs-xs;
+    color: $color-text-muted;
+    margin-top: 2px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  &__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    background: transparent;
+    border: 2px solid $color-maine-blue;
+    color: $color-maine-blue;
+    padding: $space-2 $space-3;
+    font-family: $font-body;
+    font-size: $fs-sm;
+    font-weight: 600;
+    border-radius: $radius-sm;
+    cursor: pointer;
+
+    &:focus-visible { @include focus-ring; }
+
+    @include tablet-up { display: none; }
+  }
+}
+
+// --- Primary nav ---
+.site-nav {
+  width: 100%;
+  display: none;
+
+  &[data-open="true"] {
+    display: block;
+  }
+
+  @include tablet-up {
+    display: block !important;
+    width: auto;
+  }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: $space-4 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+
+    @include tablet-up {
+      flex-direction: row;
+      gap: $space-1;
+      padding: 0;
+      align-items: center;
+    }
+  }
+
+  &__link {
+    display: inline-block;
+    padding: $space-3 $space-4;
+    color: $color-ink;
+    font-size: $fs-sm;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: $radius-sm;
+    transition: background-color $dur-base $ease-out, color $dur-base $ease-out;
+
+    &:hover {
+      background-color: $color-fog;
+      color: $color-maine-blue;
+    }
+
+    &[aria-current="page"] {
+      color: $color-maine-blue;
+      background-color: rgba($color-sky, 0.10);
+      box-shadow: inset 0 -3px 0 $color-maine-blue;
+      border-radius: $radius-sm $radius-sm 0 0;
+    }
+  }
+}
+
+// --- Main content area ---
+.main {
+  min-height: 60vh;
+}
+
+.page {
+  @include container;
+}
+
+.page--narrow {
+  @include container($max-width-narrow);
+}
+
+// --- Footer (UMaine-style: dark blue with crest area) ---
+.site-footer {
+  background-color: $color-maine-blue-deep;
+  color: $color-snow;
+  padding-block: $space-8 $space-5;
+  margin-top: $space-9;
+  position: relative;
+  overflow: hidden;
+
+  // Subtle pine-tree decorative motif (CSS-only)
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -60px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle at center, rgba($color-sky, 0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  &__inner {
+    @include container;
+    display: grid;
+    gap: $space-6;
+    grid-template-columns: 1fr;
+    position: relative;
+    z-index: 1;
+
+    @include tablet-up {
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+    }
+  }
+
+  &__col h3 {
+    color: $color-snow;
+    font-size: $fs-md;
+    margin-bottom: $space-4;
+    font-family: $font-body;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+  }
+
+  &__brand-name {
+    font-family: $font-display;
+    font-size: $fs-lg;
+    font-weight: 700;
+    color: $color-snow;
+    margin-bottom: $space-3;
+    display: block;
+    line-height: 1.2;
+  }
+
+  &__brand-tag {
+    color: $color-sky-light;
+    font-size: $fs-sm;
+    margin-bottom: $space-4;
+  }
+
+  a {
+    color: rgba($color-snow, 0.85);
+    text-decoration: none;
+
+    &:hover { color: $color-sky; text-decoration: underline; }
+  }
+
+  &__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li { margin-bottom: $space-2; }
+  }
+
+  &__bottom {
+    @include container;
+    margin-top: $space-7;
+    padding-top: $space-5;
+    border-top: 1px solid rgba($color-snow, 0.15);
+    font-size: $fs-xs;
+    color: rgba($color-snow, 0.7);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: $space-3;
+    position: relative;
+    z-index: 1;
+  }
+}

@@ -1,0 +1,12 @@
+// =============================================================================
+// MAIN STYLESHEET
+// Compilation entrypoint. Demonstrates SCSS partials & Separation of Concerns.
+//
+// Compile: sass src/scss/main.scss dist/css/main.css --style=compressed
+// =============================================================================
+
+@use "variables";
+@use "mixins";
+@use "base";
+@use "layout";
+@use "components";
